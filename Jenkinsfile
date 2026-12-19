@@ -80,7 +80,6 @@ pipeline {
             steps {
                 sh '''
                     docker run --rm \
-                        --network=host \
                         -v $WORKSPACE:/app \
                         -w /app \
                         node:20-alpine \
@@ -93,7 +92,6 @@ pipeline {
             steps {
                 sh '''
                     docker run --rm \
-                        --network=host \
                         -v $WORKSPACE:/app \
                         -w /app \
                         mcr.microsoft.com/playwright:v1.39.0-jammy \
