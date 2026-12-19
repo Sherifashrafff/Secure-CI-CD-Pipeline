@@ -46,7 +46,6 @@ pipeline {
             steps {
                 sh '''
                     docker run --rm \
-                        --network=host \
                         -v $WORKSPACE:/app \
                         -w /app \
                         node:20-alpine \
