@@ -107,19 +107,24 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $ECR_REPO:$BUILD_NUMBER .'
+                sh '''
+                docker build -t $ECR_REPO:$BUILD_NUMBER .
+                docker save $ECR_REPO:$BUILD_NUMBER -o image.tar
+                '''
             }
         }
 
         stage('Trivy Scan') {
             steps {
                 sh '''
-                    docker run --rm \
-                        -v /var/run/docker.sock:/var/run/docker.sock \
-                        aquasec/trivy:latest image \
-                        --exit-code 1 \
-                        --severity HIGH,CRITICAL \
-                        $ECR_REPO:$BUILD_NUMBER
+                docker run --rm \
+                    -v $WORKSPACE:/work \
+                    -v trivy-cache:/root/.cache/trivy \
+                    aquasec/trivy:0.77.0 image \
+                    --input /work/image.tar \
+                    --severity HIGH,CRITICAL \
+                    --format json --output /work/trivy-report.json \
+                    --exit-code 1
                 '''
             }
         }
