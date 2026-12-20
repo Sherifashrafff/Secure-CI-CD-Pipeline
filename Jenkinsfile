@@ -163,13 +163,7 @@ pipeline {
 
                         SG_ID=<SECURITY_GROUP_ID>
 
-                        SUBNET_ID=$(docker run --rm \
-                            -e AWS_ACCESS_KEY_ID \
-                            -e AWS_SECRET_ACCESS_KEY \
-                            amazon/aws-cli:latest ec2 describe-subnets \
-                            --filters "Name=default-for-az,Values=true" \
-                            --query "Subnets[0].SubnetId" --output text \
-                            --region $AWS_REGION)
+                        SUBNET_ID=<SUBNET_ID>
 
                         docker run --rm \
                             -e AWS_ACCESS_KEY_ID \
