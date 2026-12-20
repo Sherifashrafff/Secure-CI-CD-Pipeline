@@ -49,7 +49,7 @@ pipeline {
                         -v $WORKSPACE:/app \
                         -w /app \
                         node:20-alpine \
-                        sh -c "npm config set registry https://registry.npmmirror.com && npm ci --no-audit --no-fund && npm run test:ci"
+                        sh -c "npm ci --no-audit --no-fund && npm run test:ci"
                 '''
             }
             post {
@@ -83,7 +83,7 @@ pipeline {
                         -v $WORKSPACE:/app \
                         -w /app \
                         node:20-alpine \
-                        sh -c "npm config set registry https://registry.npmmirror.com && npm run build"
+                        sh -c "npm run build"
                 '''
             }
         }
